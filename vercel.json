@@ -1,0 +1,22 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "VERI=$PWD/veri node --no-warnings src/tohum.js",
+  "outputDirectory": "public",
+  "cleanUrls": true,
+  "regions": [
+    "fra1"
+  ],
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api"
+    }
+  ],
+  "functions": {
+    "api/index.js": {
+      "maxDuration": 300,
+      "includeFiles": "{bilgi,veri,public,node_modules/{tesseract.js,tesseract.js-core,@tesseract.js-data/tur/4*int,dejavu-fonts-ttf/ttf,pdfjs-dist/{cmaps,standard_fonts},bmp-js,is-url,node-fetch,regenerator-runtime,wasm-feature-detect,zlibjs,whatwg-url,tr46,webidl-*}}/**"
+    }
+  }
+}

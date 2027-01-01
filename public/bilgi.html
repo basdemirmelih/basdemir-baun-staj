@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Staj bilgileri | BAÜN</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Montserrat:wght@500;700&display=swap"><link rel="stylesheet" href="/stil.css"></head>
+<body><div class="light" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="wrap top"><a class="brand" href="/"><img src="/logo.png" alt="Balıkesir Üniversitesi logosu" width="64" height="64"><span>Balıkesir Üniversitesi<span>Staj başvuru ve takip sistemi</span></span></a><nav class="nav g yer" aria-label="Menü"><a href="/panel" id="pgir">Giriş yap</a></nav></header>
+<main class="wrap bl">
+<section class="blh"><h1>Staj bilgileri</h1><p>Bilgisayar Mühendisliği stajının kuralları, takvimi ve belgeleri.</p></section>
+<section class="g uc"><div><b id="n1"></b><span>iş günü, her staj için</span></div><div><b id="n2"></b><span>gün önce başvuru, en geç</span></div><div><b id="n3"></b><span>gün içinde belge teslimi</span></div></section>
+<section class="iki2"><div><h2>Takvim</h2><p class="s">Tarihler akademik takvimden alınır, komisyon günceller.</p></div><ul class="rows" id="tk"></ul></section>
+<section class="iki2"><div><h2>Kurallar</h2><div class="fld" style="margin-top:20px;max-width:320px"><label for="ara">Kurallarda ara</label><input id="ara" type="search" placeholder="Cumartesi, rapor, sigorta"></div></div><div class="g akr" id="kr"></div></section>
+<section class="iki2"><div><h2>Belgeler</h2><p class="s">Kabul formunu ve EK-2 formunu indirmen gerekmez, sistem bilgilerinle doldurup verir.</p></div><ul class="rows" id="be"></ul></section>
+<section class="iki2"><div><h2>Sık sorulanlar</h2><p class="s">Komisyonun yayımladığı yanıtlar. Başka sorun varsa sağ alttaki asistana yaz.</p></div><div class="g akr" id="ss"></div></section>
+<section class="iki2"><h2>İletişim</h2><ul class="rows"><li><span>Staj kuralları ve başvurular</span><span>Giriş yapıp asistana sor, bilmediğini komisyona iletir</span></li><li><span>Sigorta işlemleri</span><a class="ln2" href="mailto:mfstaj@balikesir.edu.tr">mfstaj@balikesir.edu.tr</a></li><li><span>Bölüm</span><a class="ln2" href="tel:+902666121400">0266 612 14 00</a></li><li><span>Adres</span><span>Çağış Yerleşkesi, 10145 Balıkesir</span></li></ul></section>
+</main>
+<footer><div class="wrap"><h3 style="font-size:22px">BAÜN staj sistemi</h3><p>Ders projesi için hazırlandı, üniversitenin resmî sitesi değildir. Kişiler, firmalar ve başvurular örnektir.</p></div></footer>
+<script type="module">
+import '/asistan.js'; import { goster } from '/kurallar.js';
+const $ = i => document.getElementById(i), esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt() + ';'), al = u => fetch('/api' + u).then(r => r.json()), [B, K, ben] = await Promise.all([al('/bilgi'), al('/kurallar'), al('/ben')]), g = s => goster(s, { day: 'numeric', month: 'long' });
+if (ben.k) $('pgir').textContent = 'Panelim'; $('n1').textContent = K.gun; $('n2').textContent = K.enGec; $('n3').textContent = K.teslimGun;
+const T = [...K.sinavlar.map(x => [x.bas, x.bit, x.ad]), [K.yaz.bas, K.yaz.bit, `${K.yaz.bas.slice(0, 4)} yaz stajı başvurusu`], ...(K.takvim.guzBas ? [[K.takvim.guzBas, K.takvim.guzBas, 'Güz yarıyılı başlangıcı']] : [])].filter(x => x[1] >= K.bugun).sort((a, b) => a[0] < b[0] ? -1 : 1);
+$('tk').innerHTML = `<li><span>Dönem içi staj başvurusu</span><b>Her ayın ${K.donemGun}. gününe kadar</b></li>` + T.map(x => `<li><span>${esc(x[2])}</span><b>${x[0] === x[1] ? g(x[0]) : `${g(x[0])} – ${g(x[1])}`}</b></li>`).join('');
+const ok = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>', sd = s => s.toLocaleLowerCase('tr');
+const ciz = q => { const L = B.konular.map(([t, m]) => [t, q && !sd(t).includes(q) ? m.filter(x => sd(x).includes(q)) : m]).filter(x => x[1].length); $('kr').innerHTML = L.map(([t, m]) => `<details ${q ? 'open' : ''}><summary>${esc(t)}${ok}</summary><ul>${m.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>`).join('') || '<p class="s" style="padding:20px 0">Bu kelimeyle bir kural yok. Başka bir kelime dene veya asistana sor.</p>'; }; ciz(''); $('ara').oninput = e => ciz(sd(e.target.value.trim()));
+$('be').innerHTML = B.belgeler.map(([a, s, t, u]) => `<li><span><b style="font-weight:600">${esc(a)}</b><br><small>${esc(s)}</small></span><a class="ln2" href="${esc(u)}" target="_blank" rel="noopener">${t === 'Sayfa' ? 'Sayfayı aç' : t + ' indir'}</a></li>`).join(''); $('ss').innerHTML = B.sss.map(x => `<details><summary>${esc(x.soru)}${ok}</summary><p>${esc(x.yanit)}</p></details>`).join('');
+</script></body></html>

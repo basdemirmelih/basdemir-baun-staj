@@ -1,0 +1,179 @@
+{
+ "konular": [
+  [
+   "Süre ve sayı",
+   [
+    "İki zorunlu staj var: Staj-I ve Staj-II. Her biri 20, toplam 40 iş günü.",
+    "Pazar günleri ile resmî ve dinî bayramlar sayılmaz. Arife ve 28 Ekim gibi yarım günler tam gün sayılır.",
+    "İşyeri cumartesi çalışıyorsa cumartesi de sayılır. Bunu başvuruda belirtmen yeterli.",
+    "Bitiş tarihini sistem bulur. Formda yazan günden fazla staj yapamazsın.",
+    "Staj pazartesi başlar. Başka bir gün için gerekçe yazman gerekir.",
+    "Staj-I'i bu sistemden önce tamamladıysan yalnızca Staj-II'ye başvurursun.",
+    "Gönüllü staj yoktur."
+   ]
+  ],
+  [
+   "Ne zaman yapılır",
+   [
+    "İlk staj, okula başladığın yılın bahar sınavları bittikten sonra yapılabilir.",
+    "Yaz stajı bahar bütünlemelerinden sonra başlar, güz yarıyılından önce biter.",
+    "Dönem içi staj haftada en az üç gündür.",
+    "Önerilen zaman: Staj-I için 2. sınıfın, Staj-II için 3. sınıfın sonundaki yaz."
+   ]
+  ],
+  [
+   "Dönem içi staj",
+   [
+    "Staj günlerinde devam zorunluluğu olan dersin bulunmamalı.",
+    "Ders programını yükler, derslerini günleriyle yazarsın. Yalnızca stajın kaldıysa transkript yüklersin.",
+    "Derslerin sürüyorsa bütünleme döneminde staj yapamazsın.",
+    "Yalnızca stajı kalan öğrenci yıl boyunca yapabilir.",
+    "Yalnızca devamsız FF dersi kalan öğrenci sınav dönemleri dışında yapabilir."
+   ]
+  ],
+  [
+   "İşyeri",
+   [
+    "Yeri sen bulursun.",
+    "Yazılım veya donanım alanında mühendislik çalışması ve sorumlu bir mühendis bulunmalı.",
+    "Uygunluğa staj komisyonu karar verir."
+   ]
+  ],
+  [
+   "Başvuru",
+   [
+    "Bilgilerini girersin, formu sistem doldurur, sen ve işyeri imzalarsınız, taranmış hâlini yüklersin.",
+    "Yaz stajında EK-1, dönem içinde EK-1A kullanılır.",
+    "İmza ve kaşe ıslak olmalı. Yapıştırılmış imza kabul edilmez.",
+    "Başlangıçtan en az 10 gün önce gönderilmeli.",
+    "Komisyon incelemeye alana kadar başvurunu geri çekebilirsin.",
+    "Onaydan sonra formun aslını bölüm sekreterliğine verirsin."
+   ]
+  ],
+  [
+   "Değişiklik ve iptal",
+   [
+    "Onaylı stajın tarihi, işyeri veya iptali için panelinden talep açarsın.",
+    "Geçerli bir sebep gerekir, kararı komisyon verir.",
+    "Stajdan en az 5 gün önce fakülteye dilekçeyle de bildirirsin.",
+    "Değişiklik kabul edilirse yeni form imzalatırsın. Yeni onay gelmeden staja başlanmaz."
+   ]
+  ],
+  [
+   "Sağlık raporu",
+   [
+    "Raporu aldığın gün panelinden tarihleriyle bildirirsin.",
+    "Aynı raporu staj bürosuna e-postayla kendin iletirsin.",
+    "Kabul edilen raporun denk geldiği günler sayılmaz, sonra tamamlanır."
+   ]
+  ],
+  [
+   "Sigorta",
+   [
+    "Primleri fakülte yatırır.",
+    "Başlangıca 3 gün kala e-Devlet'te 4A işe giriş bildirimine bak.",
+    "Giriş görünmüyorsa staja başlama, panelinden komisyona haber ver."
+   ]
+  ],
+  [
+   "Yurt dışı staj",
+   [
+    "Kurallar yurt içiyle aynıdır, SGK girişi istenmez.",
+    "Kaza sigortanı kendin yaptırırsın."
+   ]
+  ],
+  [
+   "Ücretli staj",
+   [
+    "İşyeri ücretin bir kısmını devletten isteyecekse EK-2 doldurulur.",
+    "Staj bitince EK-2 ile banka dekontu staj bürosuna gönderilir.",
+    "Kamu kurumlarında EK-2 gerekmez."
+   ]
+  ],
+  [
+   "OBS",
+   [
+    "Sigorta girişin oluşunca staj bilgilerini OBS'ye girersin.",
+    "OBS onayının gecikmesi staja başlamana engel değildir."
+   ]
+  ],
+  [
+   "Staj defteri",
+   [
+    "Her staj günü için en az bir sayfa yazılır.",
+    "Her sayfayı işyeri sorumlusu imzalar ve kaşeler.",
+    "12 punto Arial, Calibri, Tahoma veya Times New Roman kullanılır.",
+    "Defter tek PDF olarak yüklenir. Kâğıt hâli yalnızca istenirse verilir."
+   ]
+  ],
+  [
+   "Sicil fişi",
+   [
+    "Staj bitince işyeri doldurur, zarfı kaşe veya mühürle kapatır.",
+    "Zarfın üstüne adın, numaran, bölümün, staj yerin ve tarihlerin yazılır.",
+    "Elden teslim edilir. Defter yüklenmeden kabul edilmez."
+   ]
+  ],
+  [
+   "Teslim süresi",
+   [
+    "Yaz stajı: güz yarıyılı başladıktan sonraki 30 gün.",
+    "Dönem içi staj: staj bittikten sonraki 30 gün.",
+    "Mezun durumundaysan hızlı değerlendirme isteyebilirsin."
+   ]
+  ],
+  [
+   "Değerlendirme ve itiraz",
+   [
+    "Komisyon stajın tamamını veya bir kısmını kabul edebilir, düzeltme isteyebilir ya da reddedebilir.",
+    "Kısmi kabulde eksik günler için yeni başvuru açarsın.",
+    "Sonuca 5 iş günü içinde dilekçeyle itiraz edebilirsin.",
+    "Belgede tahrifat ve çalışmadan defter doldurma disiplin soruşturması gerektirir."
+   ]
+  ]
+ ],
+ "belgeler": [
+  [
+   "Staj defteri kapağı",
+   "Defterin ilk sayfası",
+   "Word",
+   "https://baunwebapi.balikesir.edu.tr/uploads/1737451725959.docx"
+  ],
+  [
+   "Staj defteri sayfası",
+   "Her staj günü için bir tane",
+   "Word",
+   "https://baunwebapi.balikesir.edu.tr/uploads/1737451849741.docx"
+  ],
+  [
+   "Staj sicil fişi",
+   "Staj bitince işyeri doldurur",
+   "Word",
+   "https://baunwebapi.balikesir.edu.tr/uploads/1737451671710.docx"
+  ],
+  [
+   "Staj zorunluluk belgesi",
+   "İşyeri isterse verirsin",
+   "PDF",
+   "https://baunwebapi.balikesir.edu.tr/uploads/1737451599930.pdf"
+  ],
+  [
+   "Staj yönergesi",
+   "Mühendislik Fakültesi",
+   "PDF",
+   "https://baunwebapi.balikesir.edu.tr/uploads/1737451478850.pdf"
+  ],
+  [
+   "Akademik takvim",
+   "Öğrenci İşleri",
+   "Sayfa",
+   "https://oidb.balikesir.edu.tr/akademik-takvim"
+  ],
+  [
+   "Bütün boş formlar",
+   "Kalite doküman sistemi",
+   "Sayfa",
+   "https://kalite.balikesir.edu.tr/formlar"
+  ]
+ ]
+}

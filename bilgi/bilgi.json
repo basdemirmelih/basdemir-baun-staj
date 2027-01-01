@@ -1,0 +1,177 @@
+[
+{
+"s": "Staja ne zaman başvurmalıyım? Başvuru tarihleri ne, son başvuru günü ne zaman?",
+"y": "Yaz stajı başvuruları 1 Haziran – 16 Temmuz 2027 arasında, dönem içi başvurular her ayın 10. gününe kadar (10. gün dahil) alınır. Her iki durumda da başvurunu staj başlangıcından en az 10 gün önce gönder.",
+"k": "Bölüm staj kuralları"
+},
+{
+"s": "Kaç gün staj yapmalıyım? Zorunlu staj süresi kaç iş günü, kaç staj var?",
+"y": "İki ayrı staj yaparsın, her biri 20 iş günü. Toplam 40 iş günü eder.",
+"k": "Staj El Kitabı"
+},
+{
+"s": "Hangi sınıfta, kaçıncı sınıftan sonra staj yapabilirim? Birinci sınıfta staj olur mu?",
+"y": "En uygun zaman 1. staj için 2. sınıfın, 2. staj için 3. sınıfın ardından gelen yazdır. Şartları sağlarsan dönem içinde veya 4. sınıftan sonra da yapabilirsin.",
+"k": "Staj El Kitabı"
+},
+{
+"s": "Gönüllü staj, isteğe bağlı fazladan staj yapabilir miyim?",
+"y": "Hayır, gönüllü staj yoktur. Fakülte yalnızca zorunlu staj günlerin için sigorta yapar.",
+"k": "Staj El Kitabı"
+},
+{
+"s": "Hangi işyerinde, firmada, şirkette staj yapabilirim? Staj yeri şartları neler, mühendis zorunlu mu?",
+"y": "İşyerinde yazılım veya donanım alanında bilgisayar mühendisliği faaliyeti yürütülmeli ve sorumlu bir mühendis bulunmalı. Sorumlu mühendisi olmayan yerde staj yapılamaz. Uygunluğa Staj Komisyonu karar verir.",
+"k": "Staj El Kitabı"
+},
+{
+"s": "Staj yerini kim bulur, okul staj yeri ayarlıyor mu?",
+"y": "Staj yerini bulmak öğrencinin sorumluluğundadır.",
+"k": "Staj El Kitabı"
+},
+{
+"s": "Dönem içinde, dersler devam ederken staj yapabilir miyim? Haftada kaç gün?",
+"y": "Evet. Haftada en az 3 gün olmalı, cumartesi de seçilebilir. Staj günlerinde devam zorunluluğu olan dersin bulunmamalı. Devam zorunluluğu olmayan ders engel değildir. Derslerin sürüyorsa bütünleme döneminde staj yapamazsın.",
+"k": "Bölüm staj kuralları"
+},
+{
+"s": "Cumartesi, hafta sonu çalışırsam sayılır mı?",
+"y": "İşyeri cumartesi çalışıyorsa cumartesi de iş günü sayılır. Bunu başvuruda belirtirsin, işyeri de sicil fişine yazar. Ayrıca onay gerekmez. Pazar günleri sayılmaz.",
+"k": "Bölüm staj kuralları"
+},
+{
+"s": "Resmi tatil, bayram günleri staj süresinden sayılır mı, arife yarım gün nasıl hesaplanır?",
+"y": "Resmî ve dinî bayramlar ile pazar günleri sayılmaz. Arife ve 28 Ekim gibi yarım günler tam iş günü sayılır. Bitiş tarihini sistem hesaplar.",
+"k": "Bölüm staj kuralları"
+},
+{
+"s": "Staja hangi gün başlamalıyım, pazartesi şart mı?",
+"y": "Stajın pazartesi başlaması beklenir. Başka bir gün başlayacaksan başvuru ekranında geçerli bir gerekçe yazarsın.",
+"k": "Bölüm staj kuralları"
+},
+{
+"s": "Hangi belgeler gerekli, hangi formu ve evrakı dolduracağım, EK-1 EK-1A nedir?",
+"y": "Yaz stajı için EK-1, dönem içi staj için EK-1A kabul formu gerekir. Dönem içinde ayrıca ders programını, yalnızca stajın kaldıysa transkriptini yüklersin. İşyeri devlet katkısı isteyecekse EK-2 de eklenir. Formları sistem doldurur.",
+"k": "Bölüm staj kuralları"
+},
+{
+"s": "Ücret, para, maaş alırsam ne yapmalıyım? EK-2 işsizlik fonu katkısı formu ne zaman?",
+"y": "İşyeri ücretin bir kısmını devletten isteyecekse EK-2 formu gerekir, sistem formu bilgilerinle doldurup verir. Staj bitince EK-2 formunu banka dekontuyla birlikte mfstaj@balikesir.edu.tr adresine gönderirsin. Kamu kurumlarında EK-2 doldurulmaz.",
+"k": "Bölüm staj kuralları"
+},
+{
+"s": "İmza ve kaşe ıslak mı olmalı, dijital veya fotoğraf imza kabul edilir mi?",
+"y": "Tüm imzalar ve kaşe ıslak olmalı. Taranıp ya da fotoğraf olarak yapıştırılmış imza ve kaşe kabul edilmez.",
+"k": "Başvuru süreci, 7. adım"
+},
+{
+"s": "Sigortamı, SGK girişimi nasıl kontrol ederim? 4A işe giriş bildirgesi nerede?",
+"y": "e-Devlet'te 4A İşe Giriş/Çıkış Bildirimi'nden bakabilirsin. Başlangıçtan yaklaşık 3 gün önce kontrol et. Kayıt yoksa staja başlama ve mfstaj@balikesir.edu.tr adresine yaz.",
+"k": "Başvuru süreci, 11. adım"
+},
+{
+"s": "Sigorta primini kim öder, okul mu yatırıyor?",
+"y": "Staj yapacağın gün sayısı kadar SGK primini Fakülte yatırır.",
+"k": "EK-1 Zorunlu Staj Kabul Formu"
+},
+{
+"s": "Yurt dışında staj yapabilir miyim, sigorta olur mu?",
+"y": "Evet, yurt içi stajın kuralları geçerlidir. SGK girişi istenmez, bölüm onayı yeterlidir. Fakültenin kaza sigortası yurt dışında geçmez, sigortanı kendin yaptırırsın.",
+"k": "Bölüm staj kuralları"
+},
+{
+"s": "Staj defteri nasıl yazılır, kaç sayfa olmalı, yazı tipi ne?",
+"y": "Her staj günü için en az bir sayfa doldurulur. Yazı 12 punto Arial, Calibri, Tahoma veya Times New Roman olmalı. Fotoğraf, ekran görüntüsü ve kod ekleyebilirsin. Her sayfayı işyeri sorumlusu imzalayıp kaşeler.",
+"k": "Staj El Kitabı"
+},
+{
+"s": "Defteri nasıl ve nereye teslim edeceğim?",
+"y": "Defteri eksiksiz ve okunaklı tarayıp tek PDF olarak bu sisteme yüklersin. Gerekirse orijinali istenebilir.",
+"k": "Bölüm staj sayfası (Teams yüklemesinin yerini bu sistem alır)"
+},
+{
+"s": "Defter ve evrak teslim tarihi, son teslim günü ne zaman, kaç gün içinde vermeliyim?",
+"y": "Yaz stajında güz yarıyılı başladıktan sonraki 30 gün, dönem içi stajda staj bittikten sonraki 30 gün içinde teslim edersin. Mezun durumundaysan staj biter bitmez teslim edip hızlı değerlendirme isteyebilirsin.",
+"k": "Bölüm staj kuralları"
+},
+{
+"s": "Sicil fişi nedir, kim doldurur, nasıl teslim edilir, kargo olur mu?",
+"y": "Sicil fişini staj sonunda işyeri doldurur, zarfa koyar ve zarfı kaşe veya mühürle kapatır. Zarfın üstüne adın, numaran, bölümün, staj yerin ve tarihlerin yazılır. Zarf elden teslim edilir. Defterini yüklemeden sicil fişi kabul edilmez.",
+"k": "Bölüm staj kuralları"
+},
+{
+"s": "Vlog, tanıtım videosu nasıl olmalı, kaç dakika?",
+"y": "En az 10 dakika olmalı, stajın ilk, orta ve son günlerinden bölümler içermeli ve izin verilen yerlerde çekilmeli. Bağlantısını hem karekod hem düz link olarak defterin son sayfasına ekle.",
+"k": "Bölüm staj sayfası"
+},
+{
+"s": "Online, uzaktan staj yapabilir miyim, videoyu nasıl çekerim?",
+"y": "Çevrim içi stajda vlog, çalışırken canlı akan ekran görüntülerinden oluşabilir. İşyerinin ve çalışma biçiminin uygunluğuna komisyon karar verir.",
+"k": "Bölüm staj sayfası"
+},
+{
+"s": "OBS'ye staj bilgisi girecek miyim, OBS onayı gelmedi ne olacak?",
+"y": "Sigorta belgen oluştuktan sonra OBS'deki staj alanına bilgilerini girersin. OBS onayı staja başlamanı tek başına belirlemez. Asıl şartlar komisyon onayı ve SGK girişidir.",
+"k": "Başvuru süreci, 13. adım"
+},
+{
+"s": "Onay gelmedi, başvurum ne zaman onaylanır, kiminle iletişime geçmeliyim?",
+"y": "Kararı panelinden izleyebilirsin, ayrıca bildirim ve e-posta gelir. Onay olmadan staja başlama. Başlangıca az kaldıysa buradan komisyona yazabilirsin.",
+"k": "Bölüm staj kuralları"
+},
+{
+"s": "Staj tarihimi değiştirmek veya stajdan vazgeçmek istiyorum, iptal nasıl olur?",
+"y": "Panelindeki Değişiklik veya iptal iste düğmesinden talep açarsın. İşyerinden kaynaklı, sağlık veya benzeri geçerli bir sebep gerekir, kararı komisyon verir. Ayrıca stajdan en az 5 gün önce dilekçeyle mfstaj@balikesir.edu.tr adresine bildirmelisin. Dilekçeyi sistem hazırlar.",
+"k": "Bölüm staj kuralları"
+},
+{
+"s": "Sınav haftasında, finallerde staj yapabilir miyim?",
+"y": "Sınavının olduğu gün staj yapamazsın. Derslerin sürüyorsa bütünleme döneminde de staj yapılamaz. Yalnızca stajı kalan öğrenciler yıl boyunca yapabilir.",
+"k": "Bölüm staj kuralları"
+},
+{
+"s": "Mezun durumdayım, sadece stajım kaldı, ne zaman yapabilirim?",
+"y": "Yalnızca stajı kalan öğrenci yıl boyunca staj yapabilir. Yalnızca devam zorunluluğu olmayan FF dersi kalan öğrenci sınav dönemleri dışında yapabilir.",
+"k": "Bölüm staj kuralları"
+},
+{
+"s": "Stajım reddedilirse, kabul edilmezse ne olur, itiraz edebilir miyim?",
+"y": "Komisyon stajı kabul edebilir, bir kısmını kabul edip eksik günlerin tekrarını isteyebilir veya reddedebilir. Sonuca 5 iş günü içinde bölüm başkanlığına dilekçeyle itiraz edersin. Dilekçe taslağını panelinden alabilirsin.",
+"k": "Bölüm staj kuralları"
+},
+{
+"s": "Usulsüzlük, sahte belge, çalışmadan defter doldurursam ne olur?",
+"y": "Belgede tahrifat yapan veya çalışmadan defter düzenleyen öğrenci hakkında disiplin soruşturması açılır.",
+"k": "Staj Yönergesi, Madde 7/h"
+},
+{
+"s": "İki stajı aynı yerde veya aynı anda yapabilir miyim, ikisini birlikte teslim edebilir miyim?",
+"y": "İki stajın belgelerini birlikte teslim edebilirsin. Aynı işyerinde yapıp yapamayacağına dair okuduğum kaynaklarda açık bir kural yok, komisyona sormalısın.",
+"k": "Staj El Kitabı"
+},
+{
+"s": "Rapor aldım, hasta oldum, staj sırasında sağlık raporu ne yapmalıyım?",
+"y": "Raporu aldığın gün panelindeki Rapor bildir düğmesinden tarihleri ve rapor dosyasını gönder. Raporunu ayrıca mfstaj@balikesir.edu.tr adresine kendin iletmelisin. Onaylanan raporun denk geldiği staj günleri sayılmaz, eksik günleri sonra tamamlarsın.",
+"k": "Bölüm staj kuralları"
+},
+{
+"s": "Başvurumu geri çekebilir miyim, gönderdikten sonra yanlış bilgi düzeltme?",
+"y": "Komisyon başvurunu incelemeye alana kadar geri çekip düzeltebilirsin.",
+"k": "Bölüm staj kuralları"
+},
+{
+"s": "Formun aslını, ıslak imzalı kağıdı nereye teslim edeceğim?",
+"y": "Onaydan sonra kabul formunun ıslak imzalı ve kaşeli aslını bölüm sekreterliğine verirsin.",
+"k": "Bölüm staj kuralları"
+},
+{
+"s": "Staj 1'i daha önce yaptım, eski sistemde kabul edilmişti, tekrar başvuracak mıyım?",
+"y": "Hayır. Staj-II başvurusu açar ve ilk adımda Staj-I'i daha önce yaptığını işaretlersin. Komisyon eski kaydına bakıp kabul edilen günü işler.",
+"k": "Bölüm staj kuralları"
+},
+{
+"s": "Yatay geçişle, dikey geçişle geldim, önceki stajım sayılır mı?",
+"y": "Yatay ve dikey geçişle gelenlerin önceki stajlarını bölüm değerlendirir.",
+"k": "Bölüm staj kuralları"
+}
+]
