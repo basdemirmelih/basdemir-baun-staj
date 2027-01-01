@@ -10,7 +10,7 @@
 <body>
 <div class="light" aria-hidden="true"><i></i><i></i><i></i></div>
 <header class="wrap top"><a class="brand" href="/"><img src="logo.png" alt="Balıkesir Üniversitesi logosu" width="64" height="64"><span>Balıkesir Üniversitesi<span>Staj başvuru ve takip sistemi</span></span></a>
-<nav class="nav g yer" aria-label="Menü"><a class="ik" href="/bilgi">Staj bilgileri</a><a href="/panel" id="pgir">Giriş yap</a></nav></header>
+<nav class="nav g" id="nav" aria-label="Ekranlar"><a href="/" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4Z"/></svg>Ana sayfa</a><a href="/panel#/stajim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/></svg>Stajım</a><a href="/panel#/basvuru"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6ZM12 10v7M8.5 13.5h7"/></svg>Başvuru</a><a href="/panel#/basvurular"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4ZM8 12l3 3 5-6"/></svg>Komisyon</a></nav></header>
 <main>
 
 <section id="v-ana">
@@ -99,7 +99,7 @@ const W0=mk(2027,0,4),NW=35;let lk=3;$('wk').max=NW-4;$('loom').innerHTML=Array.
 $('mon').innerHTML=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu'].map((t,i)=>`<span style="left:${Math.max(0,(mk(2027,i,1)-W0)/DAY/7/NW*100)}%">${t}</span>`).join('');
 const dL=()=>{const w=+$('wk').value,s=add(W0,w*7),P=plan(s,lk===3?[1,2,3]:[1,2,3,4,5]),y=new Map(P.on.map((d,i)=>[key(d),i]));[...$('loom').children].forEach((c,i)=>{const k=key(add(W0,(i/5|0)*7+i%5));c.className=y.has(k)?'y':HOL[k]?'h':'';c.style.transitionDelay=y.has(k)?y.get(k)*9+'ms':'0ms'});$('r0').textContent=fmt(s,{day:'numeric',month:'long'});$('r1').textContent=fmt(P.on.at(-1),{day:'numeric',month:'long'});$('ln').textContent=(P.off.length?`${P.off.length} tatil günü atlandı: ${[...new Set(P.off.map(d=>HOL[key(d)]))].join(', ')}. `:'Bu aralıkta tatile denk gelen günün yok. ')+(w=>w.length?`Derslerin sürüyorsa ${w.map(x=>x.ad.toLocaleLowerCase('tr')).join(', ')} bu aralıkta.`:'Kırmızı kareler resmî tatil.')((lk===3?K.sinavlar:[]).filter(x=>P.on.some(d=>key(d)>=x.bas&&key(d)<=x.bit)))};
 $('wk').oninput=dL;$('lk').onclick=e=>{const k=+e.target.dataset.k;if(k){lk=k;press('lk',k);$('wk').value=k===5?26:4;dL()}};const lm=e=>{const c=document.elementFromPoint(e.clientX,e.clientY)?.dataset.w;if(c!=null){$('wk').value=c;dL()}};$('loom').onpointerdown=lm;$('loom').onpointermove=e=>e.buttons&&lm(e);
-dL();draw();const ben=await(await fetch('/api/ben')).json();if(ben.k)$('pgir').textContent='Panelim';
+dL();draw();
 </script>
 </body>
 </html>
