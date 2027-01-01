@@ -1,13 +1,14 @@
 import { DatabaseSync } from 'node:sqlite';
 import { scryptSync, randomBytes, timingSafeEqual } from 'node:crypto';
-import { mkdirSync, existsSync, copyFileSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 export const KOK = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const BULUT = !!(process.env.VERCEL || process.env.BULUT); if (BULUT) process.env.TZ = 'Europe/Istanbul';
+export const VERCELDE = !!(process.env.VERCEL || KOK.startsWith('/var/task')); // VERCEL değişkeni çalışma anında kapalı olabilir
+export const BULUT = VERCELDE || !!process.env.BULUT; if (BULUT) process.env.TZ = 'Europe/Istanbul';
 export const VERI = process.env.VERI || (BULUT ? '/tmp/staj-veri' : path.join(KOK, 'veri'));
 for (const d of ['belge', 'giden']) mkdirSync(path.join(VERI, d), { recursive: true });
-const DOSYA = path.join(VERI, 'staj.db'); if (BULUT && !existsSync(DOSYA) && existsSync(path.join(KOK, 'veri/staj.db'))) copyFileSync(path.join(KOK, 'veri/staj.db'), DOSYA);
+const DOSYA = path.join(VERI, 'staj.db'); if (BULUT && !existsSync(DOSYA) && existsSync(path.join(KOK, 'veri/staj.db'))) writeFileSync(DOSYA, readFileSync(path.join(KOK, 'veri/staj.db'))) /* kopyalama salt okunur iznini de taşır */;
 export let db = new DatabaseSync(DOSYA);
 db.exec(`PRAGMA journal_mode=${BULUT ? 'DELETE' : 'WAL'}; PRAGMA foreign_keys=ON;
 CREATE TABLE IF NOT EXISTS kullanici(id INTEGER PRIMARY KEY, rol TEXT, ad TEXT, no TEXT UNIQUE, eposta TEXT UNIQUE, sifre TEXT, bolum TEXT, danisman_id INTEGER, tc TEXT, dogum TEXT, telefon TEXT);
