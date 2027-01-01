@@ -51,7 +51,7 @@ const ozet = b => { const o = ogr(b); return { id: b.id, tur: b.tur, donem: b.do
 const oturumAc = (q, s, k) => { const t = randomBytes(24).toString('hex'); calis('INSERT INTO oturum VALUES(?,?,?)', t, k.id, new Date().toISOString().slice(0, 19)); s.setHeader('Set-Cookie', `staj=${t}; HttpOnly; SameSite=Lax; Path=/; Max-Age=604800${q.secure ? '; Secure' : ''}`); return kisi(k); };
 yol('post', '/giris', '', (q, s) => { const say = sinir('giris', q.ip, 20), kim = metin(q.body.kim), k = tek('SELECT * FROM kullanici WHERE eposta=? OR no=?', kim.toLowerCase(), kim); if (!k || !sifreDogru(String(q.body.sifre || ''), k.sifre)) { say(); throw new Hata('E-posta, numara veya şifre hatalı.', 401); } return oturumAc(q, s, k); });
 yol('post', '/cikis', '', (q, s) => { calis('DELETE FROM oturum WHERE token=?', cerez(q) || ''); s.setHeader('Set-Cookie', 'staj=; Path=/; Max-Age=0'); });
-yol('get', '/ben', '', q => ({ k: kisi(q.k), demo: process.env.DEMO !== '0', bulut: BULUT, alan: ayarAl('genel').ogrAlan, bildirim: q.k ? tek('SELECT COUNT(*) n FROM bildirim WHERE kullanici_id=? AND okundu=0', q.k.id).n : 0 }));
+yol('get', '/ben', '', q => ({ k: kisi(q.k), demo: process.env.DEMO !== '0', bulut: BULUT, kalici: !BULUT || KALICI, alan: ayarAl('genel').ogrAlan, bildirim: q.k ? tek('SELECT COUNT(*) n FROM bildirim WHERE kullanici_id=? AND okundu=0', q.k.id).n : 0 }));
 const ozt = t => createHash('sha256').update(t).digest('hex');
 // E-posta sunucusu yoksa ve site kendi bilgisayarında açıksa bağlantı ekranda gösterilir. İnternette asla gösterilmez.
 const yerel = q => !q.headers['x-forwarded-for'] && /^(::1|127\.|::ffff:127\.)/.test(q.socket.remoteAddress || '');
