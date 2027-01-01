@@ -1,14 +1,13 @@
 // Belge okuma: önce PDF metni, metin yoksa OCR. Kesin kurallar yazılımda, belirsizler insana.
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { createRequire } from 'node:module';
 import { createCanvas, loadImage } from '@napi-rs/canvas';
 import * as pdfjs from 'pdfjs-dist/legacy/build/pdf.mjs';
 import { createWorker } from 'tesseract.js';
 import jsQR from 'jsqr';
 import { KOK, VERI } from './db.js';
 import { goster, tcGecerli, telGecerli } from '../public/kurallar.js';
-const req = createRequire(import.meta.url), kok = path.dirname(req.resolve('pdfjs-dist/package.json'));
+const kok = path.join(KOK, 'node_modules/pdfjs-dist');
 const G = 1240; // A4, 150 dpi
 let isci; const ocr = () => isci ||= createWorker('tur', 1, { langPath: path.join(KOK, 'node_modules/@tesseract.js-data/tur/4.0.0_best_int'), gzip: true, cachePath: VERI, logger: () => {} });
 export const sade = s => (s || '').toLocaleLowerCase('tr').replace(/[ıİ]/g, 'i').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
