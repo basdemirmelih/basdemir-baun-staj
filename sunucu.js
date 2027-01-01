@@ -1,4 +1,4 @@
-import express from 'express'; import multer from 'multer'; import path from 'node:path'; import { exec } from 'node:child_process'; import { randomBytes, createHash } from 'node:crypto'; import { writeFileSync, existsSync, readFileSync } from 'node:fs';
+import express from 'express'; import multer from 'multer'; import path from 'node:path'; import { exec } from 'node:child_process'; import { randomBytes, createHash, createHmac, timingSafeEqual } from 'node:crypto'; import { writeFileSync, existsSync, readFileSync } from 'node:fs';
 import { KOK, VERI, BULUT, VERCELDE, tek, hepsi, calis, simdi, bugun, sifrele, sifreDogru, ayarAl, ayarYaz, kurallar, kayit } from './src/db.js';
 import { formKontrol, defterIncele, onizle } from './src/belge.js'; import { formUret, ek2Uret, dilekceUret, onayliKopya } from './src/form.js'; import { tablo, SUTUN } from './src/excel.js'; import { gonder, smtpVar } from './src/posta.js'; import { yanitla, benzer } from './src/asistan.js'; import { tohumla } from './src/tohum.js'; import { KALICI, tazele, yazarak, getir, parcaYaz, parcaAl } from './src/kalici.js';
 import { planla, tarihDenetle, ekle, gecerliTarih, goster, isGunuSonra, teslimGunu, ek2Gerek, tcGecerli, telGecerli, DURUM, DERS_DURUM, TUR_AD, durumAdi, ozetle } from './public/kurallar.js';
@@ -10,7 +10,10 @@ class Hata extends Error { constructor(m, k = 400) { super(m); this.kod = k; } }
 const deneme = new Map(); // 10 dakikalık deneme sınırı (giriş, üyelik, şifre)
 const sinir = (ad, ip, n) => { const a = ad + ip, d = (deneme.get(a) || []).filter(t => Date.now() - t < 6e5); deneme.set(a, d); if (d.length >= n) throw new Hata('Çok fazla deneme yapıldı. 10 dakika sonra yeniden dene.', 429); return () => d.push(Date.now()); };
 const cerez = r => Object.fromEntries((r.headers.cookie || '').split(';').map(c => c.trim().split('='))).staj;
-const kimlik = q => { const t = cerez(q); q.k = t ? tek('SELECT k.* FROM oturum o JOIN kullanici k ON k.id=o.kullanici_id WHERE token=? AND o.tarih>?', t, new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 19)) || null : null; };
+// Ortak veritabanı yokken sunucular birbirinin oturum tablosunu görmez; çerez imzalanır, anahtar yayınla birlikte gelir.
+const IMZALI = BULUT && !KALICI, cerezImza = (id, z, sf) => createHmac('sha256', ayarAl('oturumAnahtari') || '').update(`${id}.${z}.${sf}`).digest('hex');
+const imzaliOku = t => { const [id, z, i] = t.split('.'), k = ayarAl('oturumAnahtari') && tek('SELECT * FROM kullanici WHERE id=?', +id || 0); if (!k || !(Date.now() - z < 7 * 864e5)) return null; const d = cerezImza(id, z, k.sifre); return i?.length === d.length && timingSafeEqual(Buffer.from(i), Buffer.from(d)) ? k : null; };
+const kimlik = q => { const t = cerez(q); q.k = t && IMZALI ? imzaliOku(t) : t ? tek('SELECT k.* FROM oturum o JOIN kullanici k ON k.id=o.kullanici_id WHERE token=? AND o.tarih>?', t, new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 19)) || null : null; };
 const kilit = new Set(); // aynı başvuruda aynı anda iki işlem yapılmasın
 const yol = (m, u, rol, f, ...ara) => app[m]('/api' + u, ...ara, async (q, s) => {
   const a = m === 'post' && (u.startsWith('/basvuru/:id/') ? 'b' + q.params.id : /^\/(buro|talep|rapor)/.test(u) ? u + (q.params.id || '') : ''); let tuttu = false;
@@ -48,7 +51,7 @@ const tam = (b, k) => {
 const ozet = b => { const o = ogr(b); return { id: b.id, tur: b.tur, donem: b.donem, gun: b.gun, durum: b.durum, durumAd: durumAdi(b, bugun()), baslangic: b.baslangic, bitis: b.bitis, firma: b.firma.ad, elle: b.elle, ucret: b.ucret, hizli: b.hizli, inceleyen: b.inceleyen, asil_tarih: b.asil_tarih, sicil_tarih: b.sicil_tarih, sonuc: b.sonuc, kabul_gun: b.kabul_gun, sonuc_tarih: b.sonuc_tarih, not_tarih: b.not_tarih, guncel: b.guncel, tamamlama: !!b.ana_id, o: { ad: o.ad, no: o.no } }; };
 
 /* ---------- oturum ve üyelik ---------- */
-const oturumAc = (q, s, k) => { const t = randomBytes(24).toString('hex'); calis('INSERT INTO oturum VALUES(?,?,?)', t, k.id, new Date().toISOString().slice(0, 19)); s.setHeader('Set-Cookie', `staj=${t}; HttpOnly; SameSite=Lax; Path=/; Max-Age=604800${q.secure ? '; Secure' : ''}`); return kisi(k); };
+const oturumAc = (q, s, k) => { const z = Date.now(), t = IMZALI ? `${k.id}.${z}.${cerezImza(k.id, z, k.sifre)}` : randomBytes(24).toString('hex'); if (!IMZALI) calis('INSERT INTO oturum VALUES(?,?,?)', t, k.id, new Date().toISOString().slice(0, 19)); s.setHeader('Set-Cookie', `staj=${t}; HttpOnly; SameSite=Lax; Path=/; Max-Age=604800${q.secure ? '; Secure' : ''}`); return kisi(k); };
 yol('post', '/giris', '', (q, s) => { const say = sinir('giris', q.ip, 20), kim = metin(q.body.kim), k = tek('SELECT * FROM kullanici WHERE eposta=? OR no=?', kim.toLowerCase(), kim); if (!k || !sifreDogru(String(q.body.sifre || ''), k.sifre)) { say(); throw new Hata('E-posta, numara veya şifre hatalı.', 401); } return oturumAc(q, s, k); });
 yol('post', '/cikis', '', (q, s) => { calis('DELETE FROM oturum WHERE token=?', cerez(q) || ''); s.setHeader('Set-Cookie', 'staj=; Path=/; Max-Age=0'); });
 yol('get', '/ben', '', q => ({ k: kisi(q.k), demo: process.env.DEMO !== '0', bulut: BULUT, kalici: !BULUT || KALICI, alan: ayarAl('genel').ogrAlan, bildirim: q.k ? tek('SELECT COUNT(*) n FROM bildirim WHERE kullanici_id=? AND okundu=0', q.k.id).n : 0 }));
